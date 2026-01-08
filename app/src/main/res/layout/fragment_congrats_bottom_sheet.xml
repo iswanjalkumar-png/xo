@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Use a LinearLayout for simple vertical stacking of elements -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/white"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".CongratsBottomSheet">
+
+    <!-- A nice celebratory image -->
+    <ImageView
+        android:id="@+id/congrats_image"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/face_savoring_food_svgrepo_com"
+        tools:ignore="ContentDescription" />
+
+    <!-- "Congratulations!" Title -->
+    <TextView
+        android:id="@+id/congrats_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Congratulations!"
+        android:textAlignment="center"
+        android:textColor="@color/textcolor"
+        android:textSize="28sp" />
+
+    <!-- "Order Placed" Message -->
+    <TextView
+        android:id="@+id/congrats_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:fontFamily="sans-serif"
+        android:text="Your Order Has Been Placed Successfully"
+        android:textAlignment="center"
+        android:textColor="@android:color/black"
+        android:textSize="16sp" />
+
+    <!-- "Go Home" Button -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/gohome"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/proceedbutton"
+        android:text="Go Home"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="18sp" />
+
+</LinearLayout>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".fragment.HistoryFragment">
+
+    <!-- Section: Recent Buy -->
+    <TextView
+        android:id="@+id/recentBuyTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Recent Buy"
+        android:textColor="@android:color/black"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- CORRECTED: Replaced CardView with a FrameLayout to avoid nesting CardViews -->
+    <FrameLayout
+        android:id="@+id/recentBuyContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/recentBuyTitle">
+
+        <include layout="@layout/recent_buy_item" />
+
+    </FrameLayout>
+
+
+    <!-- Section: Previously Buy -->
+    <TextView
+        android:id="@+id/previouslyBuyTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Previously Buy"
+        android:textColor="@android:color/black"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/recentBuyContainer" />
+
+    <!-- This RecyclerView still uses the original item with the "Buy Again" button -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/previouslyBuyRecyclerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/previouslyBuyTitle"
+        tools:listitem="@layout/buy_again_item" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
